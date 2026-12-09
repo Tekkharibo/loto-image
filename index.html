@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Loto images</title>
+    <meta name="description" content="Loto en images pour la classe : cartons à imprimer, tablettes, TBI et tirage par l'enseignant. Tout tient dans le lien." />
+    <link rel="icon" href="emoji/flat/1f3b2.svg" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Réglages : thème, cartons, partie, impression, accès aux modes de jeu -->
+    <div id="setup" class="setup" hidden>
+      <aside class="panel">
+        <h1>🎲 Loto images</h1>
+        <p class="intro">Cartons à imprimer, tablettes, TBI&nbsp;: tout tient dans le lien.</p>
+
+        <section>
+          <h2>Thème</h2>
+          <div id="themes" class="themes"></div>
+        </section>
+
+        <section>
+          <h2>Cartons</h2>
+          <div id="presets" class="presets"></div>
+          <div class="row">
+            <label>Lignes <select id="rows"></select></label>
+            <label>Colonnes <select id="cols"></select></label>
+          </div>
+          <label>Dessins par carton <select id="filled"></select></label>
+          <p id="filledHint" class="hint"></p>
+          <label>Nombre de cartons <input id="count" type="number" min="1" max="99" inputmode="numeric" /></label>
+          <label class="check"><input id="labels" type="checkbox" /> Écrire le mot sous le dessin</label>
+          <label class="check"><input id="blackWhite" type="checkbox" /> Noir et blanc</label>
+        </section>
+
+        <section>
+          <h2>Partie</h2>
+          <label for="code">Code de la partie</label>
+          <div class="code-row">
+            <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button id="newCode" type="button">🎲 Nouveau</button>
+          </div>
+          <p class="hint">Même code, mêmes cartons&nbsp;: sur papier comme sur tablette.</p>
+          <label>On gagne avec <select id="rule"></select></label>
+        </section>
+
+        <section>
+          <h2>Tablettes</h2>
+          <label>Carton de l'élève <select id="tabletPick"></select></label>
+          <p id="pickHint" class="hint"></p>
+          <label class="check"><input id="winHint" type="checkbox" /> Afficher «&nbsp;Loto&nbsp;!&nbsp;» quand la règle est remplie</label>
+          <p class="hint">Indicatif : les jetons sont libres, l'enseignant vérifie le carton.</p>
+        </section>
+
+        <section>
+          <h2>Imprimer</h2>
+          <label>Cartons par page
+            <select id="perPage">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <button id="pdfCards" type="button" class="primary">📄 Cartons (PDF)</button>
+          <button id="pdfPictures" type="button">✂️ Dessins à découper (PDF)</button>
+          <p id="status" class="status" role="status"></p>
+        </section>
+
+        <section>
+          <h2>Jouer</h2>
+          <a id="openTeacher" class="button primary">🧑‍🏫 Mode enseignant</a>
+          <a id="openBoard" class="button" target="_blank">📽️ Écran TBI</a>
+          <button id="tabletQr" type="button">📱 Tablettes (QR code)</button>
+          <button id="copyLink" type="button">🔗 Copier le lien de la partie</button>
+        </section>
+      </aside>
+      <main id="preview" class="preview" aria-label="Aperçu des cartons"></main>
+    </div>
+
+    <!-- Mode enseignant : tirage, tirage à la main, vérification d'un carton -->
+    <div id="teacher" class="teacher" hidden>
+      <header class="bar">
+        <a id="teacherBack" class="button">⚙️ Réglages</a>
+        <h1 id="teacherTitle"></h1>
+        <span id="teacherRule" class="pill"></span>
+        <span class="spacer"></span>
+        <label class="check"><input id="teacherVoice" type="checkbox" /> 🔊 Annoncer</label>
+        <button id="teacherQr" type="button">📱 QR tablettes</button>
+        <button id="teacherBoard" type="button">📽️ Ouvrir l'écran TBI</button>
+      </header>
+      <div class="teacher-main">
+        <section class="teacher-draw">
+          <div id="teacherCurrent" class="current"></div>
+          <div class="actions">
+            <button id="teacherDraw" type="button" class="primary big">🎲 Tirer</button>
+            <button id="teacherUndo" type="button">↩️ Annuler</button>
+            <button id="teacherReset" type="button">🔄 Recommencer</button>
+          </div>
+          <p id="teacherCount" class="count"></p>
+          <h2>Déjà sortis</h2>
+          <ol id="teacherHistory" class="history"></ol>
+        </section>
+        <section class="teacher-pool">
+          <h2>Tous les dessins <small>un clic sort ou rentre un dessin (tirage dans un sac)</small></h2>
+          <div id="teacherPool" class="pool"></div>
+        </section>
+        <section class="teacher-verify">
+          <h2>Vérifier un carton</h2>
+          <form id="verifyForm" class="verify-form" novalidate>
+            <label>Carton n° <input id="verifyNumber" type="number" min="1" inputmode="numeric" required /></label>
+            <button type="submit" class="primary">Vérifier</button>
+          </form>
+          <p id="verifyResult" class="verify-result" role="status"></p>
+          <div id="verifyCard" class="verify-card"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Écran TBI : le dessin tiré en grand et les dessins déjà sortis -->
+    <div id="board" class="board" hidden>
+      <header class="board-bar">
+        <span id="boardTitle" class="board-title"></span>
+        <span id="boardRule" class="pill"></span>
+        <span id="boardCount" class="board-count"></span>
+        <span class="spacer"></span>
+        <label class="check"><input id="boardVoice" type="checkbox" /> 🔊</label>
+        <button id="boardQr" type="button" title="QR code pour les tablettes" aria-label="QR code pour les tablettes">📱</button>
+        <button id="boardFull" type="button" title="Plein écran" aria-label="Plein écran">⛶</button>
+      </header>
+      <main id="boardCurrent" class="board-current"></main>
+      <footer class="board-foot">
+        <div id="boardHistory" class="board-history" aria-label="Dessins déjà sortis"></div>
+        <button id="boardUndo" type="button" title="Annuler le dernier tirage" aria-label="Annuler le dernier tirage">↩️</button>
+        <button id="boardDraw" type="button" class="primary big">🎲 Tirer</button>
+      </footer>
+    </div>
+
+    <!-- Mode tablette : l'élève choisit son carton puis pose ses jetons -->
+    <div id="tablet" class="tablet" hidden>
+      <section id="pick" class="pick" hidden>
+        <h1 id="pickTitle"></h1>
+        <p>Quel est le numéro de ton carton&nbsp;?</p>
+        <button id="pickRandom" type="button" class="primary big pick-random">🎲 Au hasard</button>
+        <div id="pickGrid" class="pick-grid"></div>
+      </section>
+      <section id="play" class="play" hidden>
+        <header class="play-bar">
+          <button id="playChange" type="button">🔢 Changer de carton</button>
+          <span id="playRule" class="pill"></span>
+          <span class="spacer"></span>
+          <button id="playClear" type="button">🧹 Enlever les jetons</button>
+        </header>
+        <div id="playCard" class="play-card"></div>
+        <div id="playWin" class="play-win" role="status" hidden>🎉 Loto&nbsp;! Lève la main.</div>
+      </section>
+    </div>
+
+    <div id="qrOverlay" class="overlay" hidden>
+      <div class="qr-box">
+        <h2 id="qrCaption"></h2>
+        <div id="qrImage" class="qr-image"></div>
+        <a id="qrUrl" class="qr-url" target="_blank" rel="noopener"></a>
+        <button id="qrClose" type="button">Fermer</button>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

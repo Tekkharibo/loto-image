@@ -1,0 +1,197 @@
+// Thèmes du loto.
+// - pictures : [dessin, mot] ; entre 30 et 36 dessins (le tirage s'écrit en base 36 dans le lien de partage)
+//   pour que les cartons 5 × 5 restent variés.
+// - bg       : dégradé de fond [haut, bas]
+// - accent   : couleur des titres et des jetons
+// Un dessin est un emoji Fluent (emoji/{flat,hc}/), voir src/picture.js.
+export const THEMES = {
+  automne: {
+    name: "Automne",
+    emoji: "🍂",
+    bg: ["#f6dcc0", "#fff8ef"],
+    accent: "#9a4a12",
+    pictures: [
+      ["🍂", "feuille"], ["🍁", "érable"], ["🍄", "champignon"], ["🌰", "châtaigne"], ["🦔", "hérisson"], ["🍎", "pomme"],
+      ["🐿️", "écureuil"], ["☔", "parapluie"], ["🍇", "raisin"], ["🥧", "tarte"], ["🌽", "maïs"], ["🦉", "hibou"],
+      ["🧺", "panier"], ["🍐", "poire"], ["🎃", "citrouille"], ["👢", "botte"], ["🌧️", "pluie"], ["🌬️", "vent"],
+      ["🌫️", "brouillard"], ["🦊", "renard"], ["🪵", "bois"], ["🥔", "pomme de terre"], ["🥕", "carotte"], ["🐌", "escargot"],
+      ["🌳", "arbre"], ["🧥", "manteau"], ["🧣", "écharpe"], ["🎒", "cartable"], ["🍯", "miel"], ["🦌", "cerf"],
+      ["🪁", "cerf-volant"], ["🐻", "ours"],
+    ],
+  },
+  hiver: {
+    name: "Hiver",
+    emoji: "❄️",
+    bg: ["#d6e4f2", "#f7fbff"],
+    accent: "#2c4f7c",
+    pictures: [
+      ["⛄", "bonhomme de neige"], ["❄️", "flocon"], ["🧣", "écharpe"], ["🧤", "gants"], ["🎿", "skis"], ["⛸️", "patin"],
+      ["🏔️", "montagne"], ["☕", "chocolat chaud"], ["🧊", "glaçon"], ["🐧", "pingouin"], ["🛷", "luge"], ["🧦", "chaussettes"],
+      ["🦭", "phoque"], ["🌨️", "neige"], ["🐻‍❄️", "ours polaire"], ["🏒", "hockey"], ["🧥", "manteau"], ["🔥", "feu"],
+      ["🕯️", "bougie"], ["🐺", "loup"], ["🦉", "hibou"], ["🌲", "sapin"], ["🏂", "snowboard"], ["🥶", "froid"],
+      ["🍊", "orange"], ["🍲", "soupe"], ["🐰", "lapin"], ["🦊", "renard"], ["🧶", "laine"], ["🪵", "bûche"],
+      ["🫖", "théière"], ["🛖", "cabane"],
+    ],
+  },
+  printemps: {
+    name: "Printemps",
+    emoji: "🌸",
+    bg: ["#e3f5e1", "#fdfbff"],
+    accent: "#2e7d4f",
+    pictures: [
+      ["🌸", "cerisier"], ["🌷", "tulipe"], ["🐝", "abeille"], ["🦋", "papillon"], ["🌱", "pousse"], ["🌈", "arc-en-ciel"],
+      ["🐞", "coccinelle"], ["🌼", "marguerite"], ["☔", "parapluie"], ["🐦", "oiseau"], ["🍓", "fraise"], ["🐌", "escargot"],
+      ["🪺", "nid"], ["🐛", "chenille"], ["🌳", "arbre"], ["🐸", "grenouille"], ["🐣", "poussin"], ["🐑", "mouton"],
+      ["🐰", "lapin"], ["🌻", "tournesol"], ["🌹", "rose"], ["🍒", "cerise"], ["🥕", "carotte"], ["🌞", "soleil"],
+      ["🐜", "fourmi"], ["🪱", "ver de terre"], ["🦆", "canard"], ["🚲", "vélo"], ["🪁", "cerf-volant"], ["🧺", "panier"],
+      ["🐄", "vache"], ["🪴", "plante"],
+    ],
+  },
+  ete: {
+    name: "Été",
+    emoji: "☀️",
+    bg: ["#cdeffa", "#fff6d6"],
+    accent: "#0a7ea4",
+    pictures: [
+      ["☀️", "soleil"], ["🏖️", "plage"], ["🍉", "pastèque"], ["🍦", "glace"], ["🌴", "palmier"], ["🐚", "coquillage"],
+      ["🩴", "tong"], ["🕶️", "lunettes"], ["🏄", "surf"], ["🦀", "crabe"], ["🧃", "jus de fruits"], ["⛱️", "parasol"],
+      ["🐠", "poisson"], ["🌻", "tournesol"], ["🐬", "dauphin"], ["⛵", "voilier"], ["🩱", "maillot de bain"], ["👒", "chapeau"],
+      ["🌊", "vague"], ["🍑", "pêche"], ["⛺", "tente"], ["🎣", "canne à pêche"], ["🐙", "pieuvre"], ["🧴", "crème solaire"],
+      ["🍋", "citron"], ["🪣", "seau"], ["🍍", "ananas"], ["🦟", "moustique"], ["✈️", "avion"], ["🥥", "noix de coco"],
+      ["🪁", "cerf-volant"], ["🏐", "ballon"],
+    ],
+  },
+  halloween: {
+    name: "Halloween",
+    emoji: "🎃",
+    bg: ["#e7dcf0", "#fff6ea"],
+    accent: "#6a2c91",
+    pictures: [
+      ["🎃", "citrouille"], ["👻", "fantôme"], ["🦇", "chauve-souris"], ["🕷️", "araignée"], ["🕸️", "toile d'araignée"], ["🧙", "sorcière"],
+      ["💀", "crâne"], ["🍬", "bonbon"], ["🌙", "lune"], ["🐈‍⬛", "chat noir"], ["🧛", "vampire"], ["🍭", "sucette"],
+      ["🔮", "boule de cristal"], ["🧹", "balai"], ["🧟", "zombie"], ["🦉", "hibou"], ["🍫", "chocolat"], ["🪦", "tombe"],
+      ["🏚️", "maison hantée"], ["⚰️", "cercueil"], ["🦴", "os"], ["👹", "monstre"], ["🐀", "rat"], ["🕯️", "bougie"],
+      ["🗝️", "clé"], ["🧪", "potion"], ["🐺", "loup"], ["🎭", "masque"], ["🪄", "baguette magique"], ["🍄", "champignon"],
+      ["🧞", "génie"], ["🧌", "troll"],
+    ],
+  },
+  noel: {
+    name: "Noël",
+    emoji: "🎄",
+    bg: ["#f3d9d9", "#fffaf5"],
+    accent: "#a3222a",
+    pictures: [
+      ["🎄", "sapin"], ["🎅", "père Noël"], ["🤶", "mère Noël"], ["🎁", "cadeau"], ["⭐", "étoile"], ["🔔", "cloche"],
+      ["🦌", "renne"], ["🕯️", "bougie"], ["🍪", "biscuit"], ["🧦", "chaussette"], ["☃️", "bonhomme de neige"], ["🍬", "bonbon"],
+      ["🎀", "ruban"], ["🛷", "traîneau"], ["❄️", "flocon"], ["🧣", "écharpe"], ["🧤", "gants"], ["🍫", "chocolat"],
+      ["🥛", "lait"], ["🪵", "bûche"], ["🍊", "clémentine"], ["🧸", "ours en peluche"], ["🚂", "train"], ["🎶", "chanson"],
+      ["🔥", "feu"], ["✉️", "lettre"], ["🏠", "maison"], ["🍭", "sucette"], ["🥕", "carotte"], ["🧝", "lutin"],
+      ["🥁", "tambour"], ["🎺", "trompette"], ["🪆", "poupée"],
+    ],
+  },
+  carnaval: {
+    name: "Carnaval",
+    emoji: "🎭",
+    bg: ["#fde3f3", "#f3f6ff"],
+    accent: "#b0207a",
+    pictures: [
+      ["🎭", "masque"], ["🤡", "clown"], ["🎉", "fête"], ["🎊", "confettis"], ["🥞", "crêpes"], ["🎺", "trompette"],
+      ["🥁", "tambour"], ["🦸", "super-héros"], ["🧚", "fée"], ["🤖", "robot"], ["👸", "princesse"], ["🤴", "prince"],
+      ["🦄", "licorne"], ["🏴‍☠️", "pirate"], ["👑", "couronne"], ["🎈", "ballon"], ["🪅", "piñata"], ["🧙", "magicien"],
+      ["🦁", "lion"], ["🦖", "dinosaure"], ["🥷", "ninja"], ["🧑‍🚒", "pompier"], ["🧜", "sirène"], ["🎪", "cirque"],
+      ["🍩", "beignet"], ["🍭", "sucette"], ["🪄", "baguette magique"], ["🧛", "vampire"], ["👽", "extraterrestre"], ["🧑‍🚀", "astronaute"],
+      ["🐉", "dragon"], ["🎩", "chapeau"],
+    ],
+  },
+  paques: {
+    name: "Pâques",
+    emoji: "🐣",
+    bg: ["#e6f4d7", "#fffdf2"],
+    accent: "#5d8a2f",
+    pictures: [
+      ["🐣", "poussin"], ["🐰", "lapin"], ["🥚", "œuf"], ["🌷", "tulipe"], ["🍫", "chocolat"], ["🧺", "panier"],
+      ["🌼", "marguerite"], ["🐑", "agneau"], ["🦋", "papillon"], ["🌸", "fleur"], ["🔔", "cloche"], ["🥕", "carotte"],
+      ["🐔", "poule"], ["🐓", "coq"], ["🪺", "nid"], ["🐇", "lièvre"], ["🌱", "pousse"], ["🎀", "ruban"],
+      ["🌈", "arc-en-ciel"], ["🐞", "coccinelle"], ["🐝", "abeille"], ["🌳", "arbre"], ["🦆", "canard"], ["🍬", "bonbon"],
+      ["🧁", "petit gâteau"], ["🌻", "tournesol"], ["🐟", "poisson"], ["🐸", "grenouille"], ["🐌", "escargot"], ["🍓", "fraise"],
+      ["🎨", "peinture"], ["🌞", "soleil"],
+    ],
+  },
+  animaux: {
+    name: "Animaux",
+    emoji: "🐻",
+    bg: ["#f1ead8", "#fffdf6"],
+    accent: "#7a5a1e",
+    pictures: [
+      ["🐶", "chien"], ["🐱", "chat"], ["🐭", "souris"], ["🐰", "lapin"], ["🦊", "renard"], ["🐻", "ours"],
+      ["🐼", "panda"], ["🐨", "koala"], ["🐯", "tigre"], ["🦁", "lion"], ["🐮", "vache"], ["🐷", "cochon"],
+      ["🐸", "grenouille"], ["🐵", "singe"], ["🐔", "poule"], ["🐧", "pingouin"], ["🦆", "canard"], ["🦉", "hibou"],
+      ["🐴", "cheval"], ["🐝", "abeille"], ["🐌", "escargot"], ["🦋", "papillon"], ["🐢", "tortue"], ["🐍", "serpent"],
+      ["🐙", "pieuvre"], ["🐟", "poisson"], ["🐘", "éléphant"], ["🦒", "girafe"], ["🦓", "zèbre"], ["🦛", "hippopotame"],
+      ["🐊", "crocodile"], ["🐑", "mouton"], ["🐐", "chèvre"], ["🦔", "hérisson"], ["🐪", "chameau"], ["🦘", "kangourou"],
+    ],
+  },
+  fruits: {
+    name: "Fruits et légumes",
+    emoji: "🍎",
+    bg: ["#e9f5d9", "#fffaf0"],
+    accent: "#3f7d20",
+    pictures: [
+      ["🍎", "pomme"], ["🍐", "poire"], ["🍊", "orange"], ["🍋", "citron"], ["🍌", "banane"], ["🍉", "pastèque"],
+      ["🍇", "raisin"], ["🍓", "fraise"], ["🫐", "myrtilles"], ["🍈", "melon"], ["🍒", "cerises"], ["🍑", "pêche"],
+      ["🥭", "mangue"], ["🍍", "ananas"], ["🥥", "noix de coco"], ["🥝", "kiwi"], ["🍅", "tomate"], ["🍆", "aubergine"],
+      ["🥑", "avocat"], ["🫛", "petits pois"], ["🥦", "brocoli"], ["🥬", "salade"], ["🥒", "concombre"], ["🌶️", "piment"],
+      ["🫑", "poivron"], ["🌽", "maïs"], ["🥕", "carotte"], ["🧄", "ail"], ["🧅", "oignon"], ["🥔", "pomme de terre"],
+      ["🍄", "champignon"], ["🌰", "châtaigne"], ["🥜", "cacahuète"], ["🍠", "patate douce"],
+    ],
+  },
+  mer: {
+    name: "Mer",
+    emoji: "🐳",
+    bg: ["#c9e8f5", "#effaff"],
+    accent: "#11577a",
+    pictures: [
+      ["🐳", "baleine"], ["🐙", "pieuvre"], ["🦀", "crabe"], ["🐠", "poisson"], ["🐚", "coquillage"], ["⚓", "ancre"],
+      ["🦈", "requin"], ["🐢", "tortue"], ["🦑", "calamar"], ["🐬", "dauphin"], ["⛵", "voilier"], ["🪸", "corail"],
+      ["🦞", "homard"], ["🐡", "poisson-globe"], ["🧜", "sirène"], ["🌊", "vague"], ["🦭", "phoque"], ["🦐", "crevette"],
+      ["🪼", "méduse"], ["🏝️", "île"], ["🚢", "paquebot"], ["🏴‍☠️", "pirate"], ["🗺️", "carte"], ["🔱", "trident"],
+      ["🤿", "masque de plongée"], ["🦦", "loutre"], ["🎣", "canne à pêche"], ["🏖️", "plage"], ["🛟", "bouée"], ["🌴", "palmier"],
+      ["🐧", "manchot"], ["🦩", "flamant rose"],
+    ],
+  },
+  transports: {
+    name: "Transports",
+    emoji: "🚗",
+    bg: ["#dfe6ee", "#fbfcff"],
+    accent: "#2d4a6b",
+    pictures: [
+      ["🚗", "voiture"], ["🚕", "taxi"], ["🚌", "bus"], ["🚑", "ambulance"], ["🚒", "camion de pompiers"], ["🚓", "voiture de police"],
+      ["🚚", "camion"], ["🚜", "tracteur"], ["🏍️", "moto"], ["🛵", "scooter"], ["🚲", "vélo"], ["🛴", "trottinette"],
+      ["🚂", "locomotive"], ["🚆", "train"], ["🚇", "métro"], ["🚊", "tramway"], ["🚁", "hélicoptère"], ["✈️", "avion"],
+      ["🚀", "fusée"], ["🛸", "soucoupe volante"], ["⛵", "voilier"], ["🚢", "paquebot"], ["🛶", "canoë"], ["🚡", "téléphérique"],
+      ["🛹", "skateboard"], ["🛼", "patins à roulettes"], ["🪂", "parachute"], ["🏎️", "voiture de course"], ["🚐", "camionnette"], ["🚦", "feu tricolore"],
+      ["🛻", "pick-up"], ["🎈", "ballon"],
+    ],
+  },
+  ecole: {
+    name: "École",
+    emoji: "✏️",
+    bg: ["#fff3cf", "#fbfdff"],
+    accent: "#b25e00",
+    pictures: [
+      ["✏️", "crayon"], ["🖍️", "craie grasse"], ["📏", "règle"], ["📐", "équerre"], ["✂️", "ciseaux"], ["📖", "livre"],
+      ["📓", "cahier"], ["🎒", "cartable"], ["🖊️", "stylo"], ["🖌️", "pinceau"], ["🎨", "palette"], ["📎", "trombone"],
+      ["🧮", "boulier"], ["🌍", "globe"], ["🔬", "microscope"], ["🖥️", "ordinateur"], ["⏰", "réveil"], ["🏫", "école"],
+      ["📌", "punaise"], ["🎵", "musique"], ["⚽", "ballon"], ["🍎", "pomme"], ["🥪", "sandwich"], ["🔔", "cloche"],
+      ["📅", "calendrier"], ["🗺️", "carte"], ["🧩", "puzzle"], ["🎲", "dé"], ["🧽", "éponge"], ["🗑️", "poubelle"],
+      ["🔢", "nombres"], ["🔤", "alphabet"],
+    ],
+  },
+};
+
+// Ordre d'affichage : saisons puis fêtes dans l'ordre de l'année scolaire (septembre → juin), puis le reste.
+export const THEME_GROUPS = [
+  { label: "Saisons", keys: ["automne", "hiver", "printemps", "ete"] },
+  { label: "Fêtes", keys: ["halloween", "noel", "carnaval", "paques"] },
+  { label: "Autres", keys: ["animaux", "fruits", "mer", "transports", "ecole"] },
+];
