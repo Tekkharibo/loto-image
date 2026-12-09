@@ -1,9 +1,9 @@
 # Loto images
 
+### 👉 [Ouvrir l'application : tekkharibo.github.io/loto-image](https://tekkharibo.github.io/loto-image/)
+
 Loto en images pour la classe : cartons à imprimer, cartons sur tablette, écran TBI et tirage par l'enseignant.
 100 % statique, hébergé sur GitHub Pages, sans compte ni serveur : **toute la partie tient dans le lien**.
-
-En ligne : https://tekkharibo.github.io/loto-image/
 
 ## Utilisation
 
