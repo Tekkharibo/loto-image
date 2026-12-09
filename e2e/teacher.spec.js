@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { cardCells, GAME, hashParams } from "./helpers.js";
+import { cardCells, GAME, hashParams, expect, test } from "./helpers.js";
 
 test.describe("Mode enseignant", () => {
   test("tirer, annuler, et le tirage est dans le lien", async ({ page }) => {

@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { hashParams } from "./helpers.js";
+import { hashParams, expect, test } from "./helpers.js";
 
 test.describe("Lien de partage", () => {
   test("un lien abîmé est réparé avec les valeurs par défaut", async ({ page }) => {
@@ -28,6 +27,15 @@ test.describe("Lien de partage", () => {
     await expect(page.locator("#preview svg").first()).toBeVisible();
     await expect(page.locator("#perPage")).toHaveValue("2");
     expect(errors).toEqual([]);
+  });
+
+  test("mesure d'audience : script présent, jamais appelé pendant les tests", async ({ page }) => {
+    const reached = [];
+    page.on("requestfinished", (r) => r.url().startsWith("https://pulse.tkha.fr/") && reached.push(r.url()));
+    await page.goto("/");
+    await expect(page.locator('script[src="https://pulse.tkha.fr/script.js"]')).toHaveAttribute("data-website-id", "891eb223-f56e-4dd5-ac35-6148cd454ffa");
+    await expect(page.locator("#preview svg").first()).toBeVisible();
+    expect(reached).toEqual([]);
   });
 
   test("aucun identifiant en double dans la page (les quatre modes la partagent)", async ({ page }) => {

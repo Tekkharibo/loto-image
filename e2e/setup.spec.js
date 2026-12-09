@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { cardCells, GAME, hashParams } from "./helpers.js";
+import { cardCells, GAME, hashParams, expect, test } from "./helpers.js";
 
 test.describe("Réglages", () => {
   test("première visite : une partie complète est écrite dans le lien", async ({ page }) => {

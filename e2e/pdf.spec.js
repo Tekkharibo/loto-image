@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, test } from "@playwright/test";
-import { GAME, HOLES } from "./helpers.js";
+import { GAME, HOLES, expect, test } from "./helpers.js";
 
 async function downloadPdf(page, buttonName) {
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: buttonName }).click()]);

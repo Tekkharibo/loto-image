@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { GAME } from "./helpers.js";
+import { GAME, expect, test } from "./helpers.js";
 
 test.describe("Écran TBI", () => {
   test("seul au tableau : tirer au bouton et au clavier, annuler", async ({ page }) => {

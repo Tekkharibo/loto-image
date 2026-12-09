@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test";
-import { cardCells, GAME, hashParams, HOLES } from "./helpers.js";
+import { blockAnalytics, cardCells, GAME, hashParams, HOLES, expect, test } from "./helpers.js";
 
 test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
@@ -109,6 +108,7 @@ test.describe("Tablette", () => {
     const numbers = new Set();
     for (let i = 0; i < 8; i++) {
       const context = await browser.newContext(); // une tablette = un navigateur
+      await blockAnalytics(context);
       const page = await context.newPage();
       await page.goto("/?vue=tablette#" + GAME.replace("cartons=12", "cartons=99") + "&tablette=hasard");
       await expect(page.locator('#playCard [data-role="card"]')).toBeVisible();
