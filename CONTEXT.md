@@ -20,7 +20,7 @@ Ensemble de 30 à 36 dessins avec leur mot, et ses couleurs.
 _Avoid_: univers, catégorie
 
 **Dessin** (`picture`):
-Image d'un thème (emoji Fluent) avec son mot.
+Image d'un thème avec son mot : emoji Fluent, ou photo libre selon le **style** (`style`, `images=emoji|photo`).
 _Avoid_: icône, image, emoji
 
 **Carton** (`card`):

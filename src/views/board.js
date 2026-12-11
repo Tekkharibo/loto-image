@@ -42,7 +42,7 @@ export function startBoard(game, tirage) {
     } else {
       const [picture, word] = theme.pictures[last];
       // Le mot n'apparaît que si la partie l'écrit aussi sur les cartons.
-      current.replaceChildren(pictureImg(picture, word, false, { class: "board-picture" }), ...(game.labels ? [h("p", { class: "board-word" }, word)] : []));
+      current.replaceChildren(pictureImg(picture, word, game, { class: "board-picture" }), ...(game.labels ? [h("p", { class: "board-word" }, word)] : []));
       if (animate) {
         current.classList.remove("pop");
         void current.offsetWidth; // relance l'animation
@@ -50,7 +50,7 @@ export function startBoard(game, tirage) {
       }
     }
     $("boardCount").textContent = `${drawn.length} / ${drawing.poolSize}`;
-    $("boardHistory").replaceChildren(...drawn.slice(0, -1).reverse().map((i) => pictureImg(theme.pictures[i][0], theme.pictures[i][1])));
+    $("boardHistory").replaceChildren(...drawn.slice(0, -1).reverse().map((i) => pictureImg(theme.pictures[i][0], theme.pictures[i][1], game)));
     $("boardDraw").disabled = drawn.length === drawing.poolSize;
     $("boardUndo").disabled = drawn.length === 0;
   }

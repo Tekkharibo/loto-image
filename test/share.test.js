@@ -11,12 +11,18 @@ describe("lien de partage", () => {
   });
 
   it("est lisible", () => {
-    expect(encodeGame(game)).toBe("theme=hiver&grille=2x5&dessins=7&cartons=25&code=K3F9&mots=1&nb=0&regle=colonne&victoire=1&tablette=choix");
+    expect(encodeGame(game)).toBe("theme=hiver&grille=2x5&dessins=7&cartons=25&code=K3F9&mots=1&nb=0&images=emoji&regle=colonne&victoire=1&tablette=choix");
   });
 
   it("transporte les réglages des tablettes", () => {
     const g = sanitize({ ...game, winHint: false, pick: "hasard" });
     expect(decodeHash(encodeGame(g)).game).toMatchObject({ winHint: false, pick: "hasard" });
+  });
+
+  it("transporte le style des images ; un style inconnu redevient emoji", () => {
+    expect(decodeHash(encodeGame(sanitize({ ...game, style: "photo" }))).game.style).toBe("photo");
+    expect(decodeHash("#theme=noel&images=video").game.style).toBe("emoji");
+    expect(decodeHash("#theme=noel").game.style).toBe("emoji");
   });
 
   it("un ancien lien sans réglages des tablettes garde les valeurs par défaut", () => {

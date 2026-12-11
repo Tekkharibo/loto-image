@@ -38,7 +38,7 @@ export function startTeacher(game, tirage) {
     h(
       "button",
       { type: "button", class: "pool-item", dataset: { picture: i }, title: word, onclick: () => drawing.toggle(i) },
-      pictureImg(picture, word, false),
+      pictureImg(picture, word, game),
       h("span", { class: "pool-word" }, word),
       h("span", { class: "pool-order" })
     )
@@ -52,12 +52,12 @@ export function startTeacher(game, tirage) {
     $("teacherCurrent").replaceChildren(
       ...(last === undefined
         ? [h("p", { class: "current-empty" }, "Clique sur « Tirer » pour sortir le premier dessin.")]
-        : [pictureImg(theme.pictures[last][0], theme.pictures[last][1], false, { class: "current-picture" }), h("p", { class: "current-word" }, theme.pictures[last][1])])
+        : [pictureImg(theme.pictures[last][0], theme.pictures[last][1], game, { class: "current-picture" }), h("p", { class: "current-word" }, theme.pictures[last][1])])
     );
     $("teacherCount").textContent = `${drawn.length} / ${drawing.poolSize} dessins sortis`;
     $("teacherDraw").disabled = drawn.length === drawing.poolSize;
     $("teacherUndo").disabled = drawn.length === 0;
-    $("teacherHistory").replaceChildren(...drawn.map((i) => h("li", {}, pictureImg(theme.pictures[i][0], theme.pictures[i][1]), h("span", {}, theme.pictures[i][1]))));
+    $("teacherHistory").replaceChildren(...drawn.map((i) => h("li", {}, pictureImg(theme.pictures[i][0], theme.pictures[i][1], game), h("span", {}, theme.pictures[i][1]))));
     pool.forEach((button, i) => {
       const order = drawn.indexOf(i);
       button.setAttribute("aria-pressed", order >= 0);

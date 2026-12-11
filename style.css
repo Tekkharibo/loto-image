@@ -61,6 +61,9 @@ label.check { flex-direction: row; align-items: center; gap: 0.5em; font-weight:
 label.check input { width: 20px; height: 20px; }
 .hint { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .hint:empty { display: none; }
+.credits { font-size: 0.8rem; color: var(--muted); }
+.credits summary { cursor: pointer; font-weight: 600; }
+.credits ul { margin: 0.4rem 0 0; padding-left: 1.1rem; max-height: 14rem; overflow: auto; }
 .pill { display: inline-block; padding: 0.2em 0.7em; border-radius: 999px; background: rgba(0, 0, 0, 0.07); font-size: 0.9rem; }
 .spacer { flex: 1; }
 

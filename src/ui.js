@@ -16,8 +16,9 @@ export function h(tag, attrs = {}, ...children) {
   return node;
 }
 
-export const pictureImg = (picture, word, blackWhite = false, attrs = {}) =>
-  h("img", { src: pictureUrl(picture, blackWhite), alt: word, draggable: "false", ...attrs });
+// `look` : apparence de la partie ({ style, blackWhite }) ; l'écran garde toujours la couleur.
+export const pictureImg = (picture, word, look = {}, attrs = {}) =>
+  h("img", { src: pictureUrl(picture, { style: look.style }), alt: word, draggable: "false", ...attrs });
 
 export function toggleFullscreen(el = document.documentElement) {
   if (document.fullscreenElement || document.webkitFullscreenElement) {

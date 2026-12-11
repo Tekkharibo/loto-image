@@ -21,9 +21,16 @@ export const DEFAULTS = {
   code: "LOTO",
   labels: false,
   blackWhite: false,
+  style: "emoji",
   rule: "ligne",
   winHint: true,
   pick: "choix",
+};
+
+// Apparence des dessins : emoji illustrés, ou vraies photos (l'emoji remplace une photo manquante).
+export const STYLES = {
+  emoji: "Dessins (emoji)",
+  photo: "Photos",
 };
 
 // Tablette : l'élève choisit son numéro de carton, ou la tablette lui en attribue un au hasard.
@@ -57,6 +64,7 @@ export function sanitize(input) {
     code: typeof s.code === "string" && CODE_PATTERN.test(s.code) ? s.code : DEFAULTS.code,
     labels: typeof s.labels === "boolean" ? s.labels : DEFAULTS.labels,
     blackWhite: typeof s.blackWhite === "boolean" ? s.blackWhite : DEFAULTS.blackWhite,
+    style: Object.hasOwn(STYLES, s.style) ? s.style : DEFAULTS.style,
     winHint: typeof s.winHint === "boolean" ? s.winHint : DEFAULTS.winHint,
     pick: Object.hasOwn(PICKS, s.pick) ? s.pick : DEFAULTS.pick,
   };

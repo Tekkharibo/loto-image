@@ -1,6 +1,6 @@
 // Lien de partage : toute la partie dans le fragment de l'URL, en clair et lisible
-// (#theme=noel&grille=3x3&dessins=9&cartons=30&code=K3F9&mots=0&nb=0&regle=ligne&victoire=1&tablette=choix).
-// Les anciens liens sans « victoire » ni « tablette » prennent les valeurs par défaut.
+// (#theme=noel&grille=3x3&dessins=9&cartons=30&code=K3F9&mots=0&nb=0&images=emoji&regle=ligne&victoire=1&tablette=choix).
+// Les anciens liens sans « images », « victoire » ni « tablette » prennent les valeurs par défaut.
 // Rien n'est envoyé à un serveur ; les clés inconnues sont ignorées, les valeurs invalides remplacées.
 // En plus de la partie : « carton » (mode tablette) et « tirage » (dessins déjà tirés, un caractère base 36 chacun).
 import { sanitize } from "./state.js";
@@ -17,6 +17,7 @@ export function encodeGame(game, extra = {}) {
     code: game.code,
     mots: game.labels ? 1 : 0,
     nb: game.blackWhite ? 1 : 0,
+    images: game.style,
     regle: game.rule,
     victoire: game.winHint ? 1 : 0,
     tablette: game.pick,
@@ -39,6 +40,7 @@ export function decodeHash(hash) {
     code: (params.get("code") ?? "").toUpperCase(),
     labels: bool(params.get("mots")),
     blackWhite: bool(params.get("nb")),
+    style: params.get("images"),
     rule: params.get("regle"),
     winHint: bool(params.get("victoire")),
     pick: params.get("tablette"),

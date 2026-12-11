@@ -2,7 +2,7 @@
 // à la vérification par l'enseignant et au PDF.
 import { THEMES } from "./data/themes.js";
 import { A4 } from "./layout.js";
-import { pictureUrl } from "./picture.js";
+import { isPhoto, pictureUrl } from "./picture.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const FONT = "Andika, sans-serif";
@@ -23,6 +23,24 @@ const text = (content, x, y, size, attrs = {}) =>
 // Taille du mot pour qu'il tienne dans la case (largeur moyenne d'un caractère ≈ 0,52 em).
 const wordSize = (word, width, max) => Math.min(max, (width * 0.92) / (word.length * 0.52));
 
+// Photo recadrée au centre pour remplir sa zone, aux coins arrondis. Le recadrage est limité (rapport 1,3 au plus)
+// pour garder le sujet entier : au-delà, la photo est centrée avec un peu de blanc autour.
+const MAX_CROP = 1.3;
+let clipCount = 0;
+function photo(href, zone, unit) {
+  const m = unit * 0.035;
+  const zw = zone.w - 2 * m;
+  const zh = zone.h - 2 * m;
+  const w = Math.min(zw, zh * MAX_CROP);
+  const h = Math.min(zh, zw * MAX_CROP);
+  const frame = { x: zone.x + m + (zw - w) / 2, y: zone.y + m + (zh - h) / 2, width: w, height: h };
+  const id = `photo-clip-${++clipCount}`;
+  return [
+    el("clipPath", { id }, el("rect", { ...frame, rx: unit * 0.05 })),
+    el("image", { href, ...frame, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${id})`, "data-role": "photo" }),
+  ];
+}
+
 // Carton en <g> (coordonnées du carton). Options :
 // - marks     : cases avec un jeton (tablette)
 // - checked   : cases dont le dessin est sorti (vérification)
@@ -42,28 +60,29 @@ export function cardGroup(layout, game, { marks, checked, highlight, x = 0, y = 
   );
   for (const cell of cells) {
     const c = el("g", { "data-cell": cell.index, "data-picture": cell.blank ? null : cell.pictureIndex, "data-marked": marks?.has(cell.index) ? "1" : null });
-    const inset = cell.w * 0.035;
-    const box = { x: cell.x + inset, y: cell.y + inset, width: cell.w - 2 * inset, height: cell.h - 2 * inset, rx: cell.w * 0.08 };
+    const { inset } = cell;
+    const unit = Math.min(cell.w, cell.h);
+    const box = { x: cell.x + inset, y: cell.y + inset, width: cell.w - 2 * inset, height: cell.h - 2 * inset, rx: unit * 0.07 };
     if (cell.blank) {
       // Case vide : teintée, comme les cases colorées d'un carton de loto.
       c.setAttribute("data-blank", "1");
-      c.append(el("rect", { ...box, fill: bw ? "#e6e6e6" : theme.bg[0], stroke: bw ? "#999" : accent, "stroke-opacity": 0.35, "stroke-width": cell.w * 0.012 }));
+      c.append(el("rect", { ...box, fill: bw ? "#e6e6e6" : theme.bg[0], stroke: bw ? "#999" : accent, "stroke-opacity": 0.35, "stroke-width": unit * 0.012 }));
       g.append(c);
       continue;
     }
     const win = highlight?.has(cell.index);
-    c.append(el("rect", { ...box, fill: "#fff", stroke: win ? WIN : bw ? INK : "#5b5b66", "stroke-width": cell.w * (win ? 0.06 : 0.015), "data-role": win ? "win" : null }));
-    const size = cell.w * (game.labels ? 0.62 : 0.74);
-    const cx = cell.x + cell.w / 2;
-    const cy = game.labels ? cell.y + cell.w * 0.44 : cell.y + cell.h / 2;
-    c.append(el("image", { href: pictureUrl(cell.picture, bw), x: cx - size / 2, y: cy - size / 2, width: size, height: size }));
-    if (game.labels) c.append(text(cell.word, cx, cell.y + cell.h - cell.w * 0.17, wordSize(cell.word, cell.w, cell.w * 0.15), { "data-role": "word" }));
+    c.append(el("rect", { ...box, fill: "#fff", stroke: win ? WIN : bw ? INK : "#5b5b66", "stroke-width": unit * (win ? 0.06 : 0.015), "data-role": win ? "win" : null }));
+    const { cx, cy, size } = cell.art;
+    const href = pictureUrl(cell.picture, game);
+    if (isPhoto(cell.picture, game)) c.append(...photo(href, cell.zone, unit));
+    else c.append(el("image", { href, x: cx - size / 2, y: cy - size / 2, width: size, height: size, "data-role": "emoji" }));
+    if (cell.label) c.append(text(cell.word, cell.label.x, cell.label.y, wordSize(cell.word, cell.label.w, cell.label.h * 0.7), { "data-role": "word" }));
     if (checked?.has(cell.index)) {
-      c.append(el("circle", { cx, cy, r: cell.w * 0.4, fill: CHECK, "fill-opacity": 0.18, stroke: CHECK, "stroke-width": cell.w * 0.04, "data-role": "check" }));
+      c.append(el("circle", { cx, cy, r: size * 0.47, fill: CHECK, "fill-opacity": 0.18, stroke: CHECK, "stroke-width": unit * 0.04, "data-role": "check" }));
     }
     if (marks?.has(cell.index)) {
       // Jeton posé sur le dessin, translucide pour qu'on le voie encore.
-      c.append(el("circle", { cx, cy, r: cell.w * 0.36, fill: accent, "fill-opacity": 0.5, stroke: accent, "stroke-width": cell.w * 0.03, "data-role": "mark" }));
+      c.append(el("circle", { cx, cy, r: size * 0.42, fill: accent, "fill-opacity": 0.5, stroke: accent, "stroke-width": unit * 0.03, "data-role": "mark" }));
     }
     g.append(c);
   }
@@ -96,7 +115,7 @@ export function renderPictureSheet(sheet, game) {
     const cx = cell.x + cell.w / 2;
     svg.append(
       el("rect", { x: cell.x, y: cell.y, width: cell.w, height: cell.h, fill: "none", stroke: "#aaa", "stroke-width": 0.3, "stroke-dasharray": "2 1.5" }),
-      el("image", { href: pictureUrl(cell.picture, game.blackWhite), x: cx - size / 2, y: cell.y + cell.h * 0.1, width: size, height: size }),
+      el("image", { href: pictureUrl(cell.picture, game), x: cx - size / 2, y: cell.y + cell.h * 0.1, width: size, height: size }),
       text(cell.word, cx, cell.y + cell.h * 0.84, wordSize(cell.word, cell.w, 5))
     );
   }

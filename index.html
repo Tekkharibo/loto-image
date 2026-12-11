@@ -32,6 +32,8 @@
           <label>Dessins par carton <select id="filled"></select></label>
           <p id="filledHint" class="hint"></p>
           <label>Nombre de cartons <input id="count" type="number" min="1" max="99" inputmode="numeric" /></label>
+          <label>Images <select id="style"></select></label>
+          <p id="styleHint" class="hint"></p>
           <label class="check"><input id="labels" type="checkbox" /> Écrire le mot sous le dessin</label>
           <label class="check"><input id="blackWhite" type="checkbox" /> Noir et blanc</label>
         </section>
@@ -76,6 +78,11 @@
           <button id="tabletQr" type="button">📱 Tablettes (QR code)</button>
           <button id="copyLink" type="button">🔗 Copier le lien de la partie</button>
         </section>
+
+        <details id="photoCredits" class="credits" hidden>
+          <summary>📷 Crédits des photos</summary>
+          <ul id="photoCreditsList"></ul>
+        </details>
       </aside>
       <main id="preview" class="preview" aria-label="Aperçu des cartons"></main>
     </div>

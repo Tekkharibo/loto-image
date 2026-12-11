@@ -1,13 +1,15 @@
 // Réglages : thème, forme des cartons, partie, impression PDF, accès aux modes de jeu.
 // Chaque changement met à jour le lien (#…) et l'aperçu des pages A4.
 import { buildCards } from "../cards.js";
+import { PHOTOS } from "../data/photos.js";
 import { THEME_GROUPS, THEMES } from "../data/themes.js";
 import { replaceHash, viewUrl } from "../links.js";
 import { layoutPictureSheet, layoutPrintPages } from "../layout.js";
 import { buildPdf } from "../pdf.js";
 import { randomCode } from "../random.js";
+import { pictureFile } from "../picture.js";
 import { renderPictureSheet, renderPrintPage } from "../render.js";
-import { CODE_PATTERN, filledRange, LIMITS, PICKS, RULES, rulesFor, sanitize } from "../state.js";
+import { CODE_PATTERN, filledRange, LIMITS, PICKS, RULES, rulesFor, sanitize, STYLES } from "../state.js";
 import { loadPrefs, saveGame, savePrefs } from "../storage.js";
 import { $, copyText, h, showQr } from "../ui.js";
 
@@ -60,6 +62,8 @@ export function startSetup(initial) {
     const n = Math.round(Number(e.target.value));
     update({ count: Math.max(LIMITS.count[0], Math.min(LIMITS.count[1], Number.isFinite(n) ? n : game.count)) });
   };
+  $("style").replaceChildren(...Object.entries(STYLES).map(([value, label]) => h("option", { value }, label)));
+  $("style").onchange = (e) => update({ style: e.target.value });
   $("labels").onchange = (e) => update({ labels: e.target.checked });
   $("blackWhite").onchange = (e) => update({ blackWhite: e.target.checked });
   $("rule").onchange = (e) => update({ rule: e.target.value });
@@ -112,6 +116,8 @@ export function startSetup(initial) {
     $("filled").value = game.filled;
     $("filledHint").textContent = max < cells ? `Le thème ${THEMES[game.theme].name} a ${THEMES[game.theme].pictures.length} dessins : ${max} au plus par carton.` : "";
     $("count").value = game.count;
+    $("style").value = game.style;
+    renderPhotoInfo();
     $("labels").checked = game.labels;
     $("blackWhite").checked = game.blackWhite;
     if (document.activeElement !== $("code")) $("code").value = game.code;
@@ -132,6 +138,29 @@ export function startSetup(initial) {
     pages = layoutPrintPages(game, buildCards(game), prefs.perPage);
     lazy.disconnect();
     $("preview").replaceChildren(...pages.map((_, i) => placeholder(i)));
+  }
+
+  // ---------- Photos : couverture du thème et crédits (licences CC BY / CC BY-SA) ----------
+  // Lien externe seulement vers une adresse https (données générées, mais jamais de « javascript: »).
+  const link = (url, label) => (/^https:\/\//.test(url ?? "") ? h("a", { href: url, target: "_blank", rel: "noopener" }, label) : label);
+  function renderPhotoInfo() {
+    const pictures = THEMES[game.theme].pictures;
+    const credits = pictures.map(([picture, word]) => [word, PHOTOS[pictureFile(picture)]]).filter(([, c]) => c);
+    const missing = pictures.length - credits.length;
+    $("styleHint").textContent =
+      game.style !== "photo" ? "" : missing === 0 ? "Photos libres de Wikimedia Commons." : `${plural(missing, "dessin")} sans photo : l'emoji le remplace.`;
+    $("photoCredits").hidden = game.style !== "photo" || credits.length === 0;
+    $("photoCreditsList").replaceChildren(
+      ...credits.map(([word, c]) =>
+        h(
+          "li",
+          {},
+          link(c.source, word),
+          ` : ${c.author}, `,
+          link(c.licenseUrl, c.license)
+        )
+      )
+    );
   }
 
   // ---------- Impression et partage ----------
